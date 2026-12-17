@@ -46,6 +46,28 @@ L’essai local est **gratuit, sans compte ni carte bancaire**, sans limite de d
 
 ---
 
+---
+
+## Pérennité, réversibilité & schéma SQLite ouvert
+
+- **Zéro verrou serveur** : le binaire local Trame fonctionne **100 % hors-ligne**, sans appel réseau obligatoire ni serveur de licence distant. Votre logiciel continue de fonctionner indéfiniment sur votre poste.
+- **Format de données standard** : tout votre dossier est stocké dans un unique fichier **SQLite 3** (`.sqlite3`, tables `STRICT`, journalisation WAL), ouvrable directement avec `sqlite3`, DB Browser, Python ou Excel.
+- **Exports complets à tout moment** : sauvegarde `.sqlite3` 1 clic (+ 14 copies auto dans `backups/`), **FEC 18 colonnes**, livre des recettes CSV/PDF, **PDF Factur-X (EN 16931)**, journaux CSV et **Pack Expert-Comptable `.zip`**.
+
+### Tables principales du schéma SQLite (v16)
+
+| Table | Contenu |
+|---|---|
+| `settings` | Identité société (SIRET, TVA, IBAN), profil métier, modules actifs |
+| `partners` | Clients & fournisseurs (SIREN, adresses facturation/livraison, notes) |
+| `products`, `kits`, `kit_components` | Catalogue articles, ouvrages/kits BTP, unités, seuils de stock |
+| `documents`, `document_lines` | Devis, commandes achats, factures, situations BTP, avoirs, mentions 2026 |
+| `payments`, `reminders`, `expenses` | Règlements, relances N1–N3, dépenses & justificatifs archivés |
+| `movements`, `purchase_receipts` | Mouvements d’entrée/sortie stock et réceptions fournisseurs partielles |
+| `projects`, `time_entries`, `interventions` | Chantiers/projets, temps passé, fiches Trame Terrain & PV de réception |
+| `bank_rules`, `bank_transactions` | Règles d’imputation bancaire et suivi des relevés CSV/OFX importés |
+| `audit_log` | Journal d’audit chaîné SHA-256 (clôtures, émissions, traçabilité fiscale) |
+
 ## 4 outils gratuits (100 % dans le navigateur, sans compte)
 
 - [Générateur gratuit de devis & factures PDF 2026](https://trame-suite.fr/generateur-devis-facture-gratuit)
